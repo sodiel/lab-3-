@@ -1,12 +1,32 @@
-## !!!!Программа должна запускаться в режиме интерпретатора построчно или блоками кода!!!!!!!
-## !!!!!!!!   Чтиайте комментарии и только после этого запускайте код !!!!!!!!!!!!!
-
-
-## Перед выполнением убедитесь что у вас установлен pytorch
+# Выполненная лабораторная работа
 
 import torch 
 import numpy as np
 import pandas as pd
+
+
+
+# Задание 1
+
+x = torch.randint(low=0, high=100, size=(1,), dtype=torch.int32)
+print('x (int):', x, x.dtype)
+
+x = x.to(dtype=torch.float32)
+print('x (float32):', x, x.dtype)
+
+x_pow2 = x ** 2
+multiplier = torch.rand(1) * 9 + 1
+result = x_pow2 * multiplier
+
+print('x^2:', x_pow2)
+print('множитель [1,10):', multiplier)
+print('итог:', result)
+
+# Задание 2
+
+
+
+
 df = pd.read_csv('data.csv')
 # три столбца - это признаки, четвертый - целевая переменная (то, что мы хотим предсказывать)
 # выделим целевую переменную в отдельную переменную
